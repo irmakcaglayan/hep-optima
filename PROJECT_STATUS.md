@@ -16,18 +16,18 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 | 2026-12-10 | PyPI names `hepoptima` and `hep-optima` checked | `pip index versions`: no matching distribution |
 | 2026-12-10 | WSL2 Ubuntu 24.04 and conda env `hepoptima` installed | Versions recorded in environment.yml |
 | 2026-12-14 | GitHub repository created | github.com/irmakcaglayan/hep-optima |
+| 2026-12-14 | Repository skeleton verified on the reference machine | `pytest`: 4 passed; `hepoptima env` reports ROOT 6.40.04, Python 3.12.16 and all pinned packages |
+| 2026-12-14 | Reference selection read from the official analysis code | See RESEARCH_HANDOFF.md, "Reference analysis" |
 
 ## In progress
 
-- Repository skeleton (this commit): package layout, `hepoptima env` command, tests, license and environment file
-- Verification on the reference machine: `pip install -e . --no-deps`, `pytest` and `hepoptima env`
+- Dataset download from the official CERN Open Data portal over HTTPS (started 2026-12-14; slow transfer, resumable)
 
 ## Next
 
-1. Verify the skeleton on the reference machine
-2. Download the dataset and record its size and SHA-256 checksum
-3. Run the official reference analysis unchanged and store its histogram as ground truth
-4. Python (uproot) backend for the dimuon spectrum
+1. Verify the downloaded file: size, event count (61,540,413 expected) and checksum against the portal
+2. Run the official reference analysis unchanged and store its histogram as ground truth
+3. Python (uproot) backend for the dimuon spectrum
 
 ## Milestones
 

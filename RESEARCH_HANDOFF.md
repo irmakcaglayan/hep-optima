@@ -38,7 +38,15 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 
 - Dimuon spectrum, record 12342, DOI 10.7483/OPENDATA.CMS.AAR1.4NZQ, code under GPL v3 (run unchanged, not copied into this repository)
 - The reference repository specifies ROOT 6.28.00; our environment uses ROOT 6.40.04. Whether results agree across versions is an open check.
-- Exact selection cuts and binning: to be read from the reference code before use
+- Selection in the reference code (dimuonSpectrum.py): events with exactly two muons (`nMuon == 2`) and opposite charge (`Muon_charge[0] != Muon_charge[1]`)
+- Invariant mass in the reference code: mass of the sum of two `ROOT::Math::PtEtaPhiMVector` four-vectors built from pt, eta, phi and mass of each muon
+- Histogram binning: not yet read from the code; to be confirmed before the comparison
+
+## Data access
+
+- Official source: CERN Open Data portal, EOS path `/eos/opendata/cms/derived-data/AOD2NanoAODOutreachTool/Run2012BC_DoubleMuParked_Muons.root`, read over HTTPS from opendata.cern.ch
+- The record page documents `xrdcp` from `root://eospublic.cern.ch`; the XRootD client is not part of our conda environment, so HTTPS is used
+- A copy with the same file name and size is hosted on root.cern for ROOT benchmarks; it is not used, to keep a single official provenance
 
 ## Methodological notes for academic review
 
