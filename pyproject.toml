@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hepoptima"
+dynamic = ["version"]
+description = "Resource-aware benchmarking and validation of HEP data processing workflows using CERN Open Data"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Irmak Çağlayan" }]
+requires-python = ">=3.11"
+# ROOT is not installable from PyPI. It is provided by the conda environment
+# in environment.yml and is only needed for the RDataFrame cross-check.
+dependencies = [
+    "numpy>=2.0",
+    "scipy",
+    "uproot>=5",
+    "awkward>=2",
+    "vector>=1.4",
+    "matplotlib",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+hepoptima = "hepoptima.cli:main"
+
+[project.urls]
+Repository = "https://github.com/irmakcaglayan/hep-optima"
+
+[tool.setuptools.dynamic]
+version = { attr = "hepoptima.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

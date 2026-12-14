@@ -1,0 +1,65 @@
+# Technical and Research Handoff
+
+Last updated: 2026-12-14
+
+This document collects the technical facts that the academic write-up depends on. It contains no benchmark or validation results yet because none have been produced.
+
+## Development stage
+
+Phase 1 (Foundation). Environment and repository set up; no physics analysis run yet.
+
+## Environment (reference machine)
+
+| Item | Value |
+|---|---|
+| Machine | HP Victus 16-r0xxx laptop |
+| CPU | Intel Core i7-13700H, 14 cores (6 performance and 8 efficiency), 20 logical CPUs |
+| Physical memory | 15.7 GB |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB (not used in the MVP) |
+| Host OS | Windows 11 Pro, build 26200 |
+| Linux environment | WSL2, Ubuntu 24.04.5 LTS, kernel 6.18.58.1-microsoft-standard-WSL2 |
+| Memory visible to WSL2 | 7.6 GiB plus 2.0 GiB swap (WSL2 default) |
+| Logical CPUs visible to WSL2 | 20 |
+| ROOT | 6.40.04 (conda-forge) |
+| uproot | 5.7.9 |
+| awkward | 2.15.1 |
+| vector | 1.9.1 |
+| numpy | 2.5.5 |
+| CMake | 4.5.1 |
+| C++ compiler | conda-forge gcc 15.3.0 |
+
+## Dataset
+
+- CMS DoubleMuParked 2012 NanoAOD reduced to muons, record 12341, DOI 10.7483/OPENDATA.CMS.LVG5.QT81, CC0 1.0
+- Stated on the record page: 61,540,413 events, 1 file, 2.1 GiB, tree `Events`, branches nMuon, Muon_pt, Muon_eta, Muon_phi, Muon_mass and Muon_charge
+- Local size and checksum: not yet measured
+
+## Reference analysis
+
+- Dimuon spectrum, record 12342, DOI 10.7483/OPENDATA.CMS.AAR1.4NZQ, code under GPL v3 (run unchanged, not copied into this repository)
+- The reference repository specifies ROOT 6.28.00; our environment uses ROOT 6.40.04. Whether results agree across versions is an open check.
+- Exact selection cuts and binning: to be read from the reference code before use
+
+## Methodological notes for academic review
+
+1. Benchmarks run inside a WSL2 virtual machine whose memory limit (7.6 GiB) is half of physical memory. Results describe this configuration, not native Linux.
+2. The CPU is hybrid (performance and efficiency cores). Thread scaling is not expected to be linear beyond the performance cores; this must be considered when interpreting speedup and parallel efficiency.
+3. Data will be stored on the WSL2 ext4 file system, not on the Windows drive, to avoid cross-file-system I/O overhead.
+4. Laptop measurements are sensitive to power mode and thermal throttling. Runs will be repeated and reported with median and spread.
+
+## Results
+
+None yet.
+
+## Known limitations
+
+- Single reference machine
+- Dataset is an outreach-oriented reduction (muons only) of CMS data
+
+## Open scientific questions
+
+- Acceptable floating-point tolerance for histogram comparison between backends (input stored as float32)
+
+## Next steps
+
+See PROJECT_STATUS.md.

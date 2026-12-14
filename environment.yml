@@ -1,0 +1,20 @@
+# Reference development environment for HEP.Optima.
+# Versions pinned here were verified on the reference machine on 2026-12-10.
+# Create with:  conda env create -f environment.yml
+name: hepoptima
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - root=6.40.04
+  - uproot=5.7.9
+  - awkward=2.15.1
+  - vector=1.9.1
+  - numpy=2.5.5
+  - scipy
+  - matplotlib
+  - pytest
+  - cmake=4.5.1
+  - compilers
+  - pip
+  - setuptools

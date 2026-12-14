@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datasets are downloaded on demand and never committed
+data/
+*.root
+
+# Generated results (curated examples are committed explicitly elsewhere)
+results/
+
+# ROOT and C++ build artefacts
+*.so
+*.d
+*.pcm
+cpp/build/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
