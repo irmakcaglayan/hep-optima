@@ -18,6 +18,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 | 2026-12-14 | GitHub repository created | github.com/irmakcaglayan/hep-optima |
 | 2026-12-14 | Repository skeleton verified on the reference machine | `pytest`: 4 passed; `hepoptima env` reports ROOT 6.40.04, Python 3.12.16 and all pinned packages |
 | 2026-12-14 | Reference selection read from the official analysis code | See RESEARCH_HANDOFF.md, "Reference analysis" |
+| 2026-12-14 | `invariant_mass` implemented (author) | 3 tests passed on the reference machine, including agreement with the Scikit-HEP vector library on 10,000 random pairs (rtol 1e-9) |
 
 ## In progress
 

@@ -9,4 +9,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Package layout under `src/hepoptima`
 - `hepoptima env` command that prints hardware and software metadata as JSON
 - Unit tests for environment capture and the CLI
+- `hepoptima.physics.kinematics.invariant_mass` for particle pairs, validated against the Scikit-HEP vector library
 - Pinned conda environment, Apache 2.0 license and project documentation

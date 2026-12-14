@@ -55,6 +55,10 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 3. Data will be stored on the WSL2 ext4 file system, not on the Windows drive, to avoid cross-file-system I/O overhead.
 4. Laptop measurements are sensitive to power mode and thermal throttling. Runs will be repeated and reported with median and spread.
 
+## Implemented algorithms
+
+- Invariant mass of a particle pair (`hepoptima.physics.kinematics.invariant_mass`): converts (pt, eta, phi, mass) to Cartesian four-momenta in float64 and returns sqrt(max(0, (E1 + E2)^2 - |p1 + p2|^2)). Unit tests: back-to-back massless pair gives 90 GeV; identical momenta give twice the muon mass; agreement with the vector library on 10,000 random pairs within rtol 1e-9
+
 ## Results
 
 None yet.
