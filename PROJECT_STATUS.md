@@ -33,14 +33,17 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 
 | Target | Milestone |
 |---|---|
-| 25 Dec 2026 | Reference reproduced with the Python backend and cross-checked against ROOT RDataFrame |
-| 10 Jan 2027 | Public MVP release: benchmarks, validation, HTML report, documentation |
-| 17 Jan 2027 | Expert feedback, final outputs, technical report draft |
+| 18 Dec 2026 | Python backend reproduces the reference dimuon spectrum |
+| 22 Dec 2026 | Cross-check against the C++ RDataFrame backend |
+| 25 Dec 2026 | Chunk size and thread benchmarks measured |
+| 10 Jan 2027 | Public MVP release: benchmarks, validation, interactive website, documentation, Zenodo DOI |
+| 17 Jan 2027 | Expert feedback, final outputs, paper on arXiv |
 
-## Scope decisions pending
+## Scope decisions
 
-Proposed on 2026-12-14 because of the reduced time budget; awaiting approval:
+Decided on 2026-12-14:
 
-1. Second backend uses ROOT RDataFrame via PyROOT instead of a separately compiled C++ program
-2. The interface is the CLI plus a static HTML report instead of an interactive dashboard
-3. The paper target by 17 Jan is a technical report draft; JOSS and journal submissions come later
+1. Second backend: a compiled C++ program using ROOT RDataFrame, built with CMake. Fallback to RDataFrame via PyROOT if the 22 Dec checkpoint is at risk
+2. Interface: an interactive static website on GitHub Pages (Plotly.js) driven by result JSON files, plus the CLI. The site presents measured results; it does not process data in the browser
+3. Academic output: a technical paper submitted to arXiv before 17 Jan 2027. First-time submission requires a personal endorsement from an established arXiv author in the chosen category. A Zenodo DOI for the paper and the software is the guaranteed fallback
+4. Development mode: features are built together; core parts are written by the author with review
