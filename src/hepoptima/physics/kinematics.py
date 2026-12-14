@@ -43,6 +43,31 @@ def invariant_mass(
     Returns:
         Array of invariant masses in GeV.
     """
-    # TODO(Irmak): implement the steps above.
-    # Hint: convert every input with np.asarray(x, dtype=np.float64) first.
-    raise NotImplementedError
+    
+    pt1 = np.asarray(pt1, dtype=np.float64)
+    eta1 = np.asarray(eta1, dtype=np.float64)
+    phi1 = np.asarray(phi1, dtype=np.float64)
+    mass1 = np.asarray(mass1, dtype=np.float64)
+    
+
+    
+    px1 = pt1 * np.cos(phi1)
+    py1 = pt1 * np.sin(phi1)
+    pz1 = pt1 * np.sinh(eta1)
+    e1 = np.sqrt(px1**2 + py1**2 + pz1**2 + mass1**2)
+
+   
+    pt2 = np.asarray(pt2, dtype=np.float64)
+    eta2 = np.asarray(eta2, dtype=np.float64)
+    phi2 = np.asarray(phi2, dtype=np.float64)
+    mass2 = np.asarray(mass2, dtype=np.float64)
+
+    px2 = pt2 * np.cos(phi2)
+    py2 = pt2 * np.sin(phi2)
+    pz2 = pt2 * np.sinh(eta2)
+    e2 = np.sqrt(px2**2 + py2**2 + pz2**2 + mass2**2)
+
+
+
+    m_squared = (e1 + e2)**2 - (px1 + px2)**2 - (py1 + py2)**2 - (pz1 + pz2)**2
+    return np.sqrt(np.clip(m_squared, 0, None))
