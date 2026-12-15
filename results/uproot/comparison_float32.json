@@ -1,0 +1,24 @@
+{
+ "mass_dtype": "float32",
+ "cutflow": {
+  "all": 61540413,
+  "two_muons": 31104343,
+  "opposite_charge": 24067843
+ },
+ "entries": 24067843,
+ "reference_entries": 24067843,
+ "underflow": [
+  112529,
+  112529
+ ],
+ "overflow": [
+  7909,
+  7909
+ ],
+ "identical": true,
+ "bins_differing": 0,
+ "abs_diff_sum": 0,
+ "max_abs_diff": 0,
+ "wall_time_s_not_a_benchmark": 31.15,
+ "first_differing_bins": []
+}

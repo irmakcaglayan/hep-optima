@@ -18,6 +18,9 @@ results/*
 results/reference/*
 !results/reference/reference_summary.json
 !results/reference/run.log
+!results/uproot/
+results/uproot/*
+!results/uproot/comparison_*.json
 
 # ROOT and C++ build artefacts
 *.so

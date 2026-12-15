@@ -1,0 +1,275 @@
+{
+ "mass_dtype": "float64",
+ "cutflow": {
+  "all": 61540413,
+  "two_muons": 31104343,
+  "opposite_charge": 24067843
+ },
+ "entries": 24067843,
+ "reference_entries": 24067843,
+ "underflow": [
+  112529,
+  112529
+ ],
+ "overflow": [
+  7909,
+  7909
+ ],
+ "identical": false,
+ "bins_differing": 2380,
+ "abs_diff_sum": 3364,
+ "max_abs_diff": 9,
+ "wall_time_s_not_a_benchmark": 30.52,
+ "first_differing_bins": [
+  {
+   "bin": 36,
+   "ours": 16646,
+   "reference": 16645
+  },
+  {
+   "bin": 37,
+   "ours": 16916,
+   "reference": 16917
+  },
+  {
+   "bin": 48,
+   "ours": 18907,
+   "reference": 18906
+  },
+  {
+   "bin": 49,
+   "ours": 19315,
+   "reference": 19316
+  },
+  {
+   "bin": 56,
+   "ours": 22746,
+   "reference": 22745
+  },
+  {
+   "bin": 57,
+   "ours": 19706,
+   "reference": 19707
+  },
+  {
+   "bin": 66,
+   "ours": 17590,
+   "reference": 17591
+  },
+  {
+   "bin": 67,
+   "ours": 17349,
+   "reference": 17348
+  },
+  {
+   "bin": 68,
+   "ours": 17547,
+   "reference": 17546
+  },
+  {
+   "bin": 69,
+   "ours": 17475,
+   "reference": 17476
+  },
+  {
+   "bin": 97,
+   "ours": 18536,
+   "reference": 18535
+  },
+  {
+   "bin": 98,
+   "ours": 18658,
+   "reference": 18659
+  },
+  {
+   "bin": 110,
+   "ours": 18761,
+   "reference": 18762
+  },
+  {
+   "bin": 111,
+   "ours": 18928,
+   "reference": 18927
+  },
+  {
+   "bin": 132,
+   "ours": 18339,
+   "reference": 18340
+  },
+  {
+   "bin": 133,
+   "ours": 18124,
+   "reference": 18123
+  },
+  {
+   "bin": 159,
+   "ours": 18311,
+   "reference": 18310
+  },
+  {
+   "bin": 160,
+   "ours": 18366,
+   "reference": 18367
+  },
+  {
+   "bin": 166,
+   "ours": 18107,
+   "reference": 18108
+  },
+  {
+   "bin": 167,
+   "ours": 18423,
+   "reference": 18422
+  },
+  {
+   "bin": 181,
+   "ours": 18205,
+   "reference": 18204
+  },
+  {
+   "bin": 182,
+   "ours": 18182,
+   "reference": 18183
+  },
+  {
+   "bin": 230,
+   "ours": 14927,
+   "reference": 14928
+  },
+  {
+   "bin": 231,
+   "ours": 14569,
+   "reference": 14568
+  },
+  {
+   "bin": 239,
+   "ours": 14084,
+   "reference": 14083
+  },
+  {
+   "bin": 241,
+   "ours": 13606,
+   "reference": 13607
+  },
+  {
+   "bin": 242,
+   "ours": 13938,
+   "reference": 13939
+  },
+  {
+   "bin": 243,
+   "ours": 13399,
+   "reference": 13398
+  },
+  {
+   "bin": 259,
+   "ours": 12538,
+   "reference": 12537
+  },
+  {
+   "bin": 260,
+   "ours": 12556,
+   "reference": 12557
+  },
+  {
+   "bin": 266,
+   "ours": 12925,
+   "reference": 12926
+  },
+  {
+   "bin": 267,
+   "ours": 13012,
+   "reference": 13011
+  },
+  {
+   "bin": 270,
+   "ours": 14441,
+   "reference": 14440
+  },
+  {
+   "bin": 271,
+   "ours": 14899,
+   "reference": 14900
+  },
+  {
+   "bin": 272,
+   "ours": 16124,
+   "reference": 16123
+  },
+  {
+   "bin": 273,
+   "ours": 17364,
+   "reference": 17365
+  },
+  {
+   "bin": 282,
+   "ours": 146556,
+   "reference": 146554
+  },
+  {
+   "bin": 284,
+   "ours": 234847,
+   "reference": 234848
+  },
+  {
+   "bin": 285,
+   "ours": 256276,
+   "reference": 256275
+  },
+  {
+   "bin": 286,
+   "ours": 243812,
+   "reference": 243816
+  },
+  {
+   "bin": 287,
+   "ours": 204731,
+   "reference": 204732
+  },
+  {
+   "bin": 288,
+   "ours": 154500,
+   "reference": 154497
+  },
+  {
+   "bin": 322,
+   "ours": 5191,
+   "reference": 5192
+  },
+  {
+   "bin": 323,
+   "ours": 5210,
+   "reference": 5209
+  },
+  {
+   "bin": 341,
+   "ours": 10681,
+   "reference": 10679
+  },
+  {
+   "bin": 342,
+   "ours": 12549,
+   "reference": 12551
+  },
+  {
+   "bin": 344,
+   "ours": 14487,
+   "reference": 14488
+  },
+  {
+   "bin": 345,
+   "ours": 14112,
+   "reference": 14111
+  },
+  {
+   "bin": 361,
+   "ours": 3327,
+   "reference": 3326
+  },
+  {
+   "bin": 362,
+   "ours": 3138,
+   "reference": 3139
+  }
+ ]
+}

@@ -60,6 +60,8 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 ## Implemented algorithms
 
 - Invariant mass of a particle pair (`hepoptima.physics.kinematics.invariant_mass`): converts (pt, eta, phi, mass) to Cartesian four-momenta in float64 and returns sqrt(max(0, (E1 + E2)^2 - |p1 + p2|^2)). Unit tests: back-to-back massless pair gives 90 GeV; identical momenta give twice the muon mass; agreement with the vector library on 10,000 random pairs within rtol 1e-9
+- ROOT-compatible fixed-width histogram (`hepoptima.histogram.fill_uniform`): bin 1 + int(nbins * (x - low) / (up - low)), bin 0 for x below low, bin nbins + 1 for x not below up (including NaN). Tests cover edges, underflow, overflow, NaN and agreement with NumPy inside the range
+- uproot backend (`hepoptima.backends.uproot_backend.dimuon_spectrum`): chunked reading with uproot.iterate, selection with awkward arrays. Tested on a synthetic three-event file in the NanoAOD layout
 
 ## Results
 
@@ -70,6 +72,14 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Histogram: 24,067,843 entries = 23,947,405 in range + 112,529 underflow (below 0.25 GeV) + 7,909 overflow (above 300 GeV)
 - Bin contents including underflow and overflow are stored in results/reference/reference_summary.json; reference script SHA-256 658aec81a691e86d3da1c5f2abe46071e680b3abe462875093f8ad1738e41263
 - Not yet checked: agreement with ROOT 6.28.00, the version specified by the reference repository
+
+### Python (uproot) backend against the reference, 2026-12-15
+
+- Same selection and binning; invariant mass computed in float64 with hepoptima.physics.kinematics and filled with hepoptima.histogram.fill_uniform, which reproduces ROOT's TAxis::FindBin arithmetic
+- Cut flow identical to the reference: 61,540,413; 31,104,343; 24,067,843
+- float32 mode (mass rounded to 32 bits as in the reference): identical in all 30,002 bins including underflow and overflow
+- float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is 1,682 entries (about 0.007 %) moved to a neighbouring bin, maximum difference 9 entries in one bin
+- Conclusion: the reference result is reproduced exactly by an independent implementation without ROOT, and the only differences observed come from rounding the mass to 32 bits before binning
 
 ## Known limitations
 
