@@ -20,6 +20,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 | 2026-12-14 | Reference selection read from the official analysis code | See RESEARCH_HANDOFF.md, "Reference analysis" |
 | 2026-12-14 | `invariant_mass` implemented (author) | 3 tests passed on the reference machine, including agreement with the Scikit-HEP vector library on 10,000 random pairs (rtol 1e-9) |
 | 2026-12-15 | Dataset file verified against the official source | 2,244,449,133 bytes and adler32 `1fa61aca`, both matching the `Content-Length` and `Digest` headers returned by opendata.cern.ch; 61,540,413 entries in `Events` (uproot) |
+| 2026-12-15 | Official reference analysis run as ground truth | scripts/run_reference.py; 24,067,843 selected events, all accounted for in range, underflow and overflow; results/reference/reference_summary.json |
 
 ## In progress
 
@@ -27,8 +28,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 
 ## Next
 
-1. Run the official reference analysis unchanged and store its histogram as ground truth
-2. Python (uproot) backend for the dimuon spectrum
+1. Python (uproot) backend for the dimuon spectrum
 
 ## Milestones
 

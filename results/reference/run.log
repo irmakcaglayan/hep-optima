@@ -1,0 +1,13 @@
+Info in <TCanvas::Print>: pdf file dimuonSpectrum.pdf has been created
+Events with exactly two muons: pass=31104343   all=61540413   -- eff=50.54 % cumulative eff=50.54 %
+Muons with opposite charge: pass=24067843   all=31104343   -- eff=77.38 % cumulative eff=39.11 %
+root_version: 6.40.04
+nbins: 30000
+low: 0.25
+up: 300.0
+entries: 24067843.0
+underflow: 112529.0
+overflow: 7909.0
+in_range_sum: 23947405.0
+wall_time_s_not_a_benchmark: 49.6
+reference_script_sha256: 658aec81a691e86d3da1c5f2abe46071e680b3abe462875093f8ad1738e41263

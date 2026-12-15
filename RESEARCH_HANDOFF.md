@@ -63,7 +63,13 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 
 ## Results
 
-None yet.
+### Reference run (ground truth), 2026-12-15
+
+- Official dimuonSpectrum.py (v1.4) executed by scripts/run_reference.py with one change: the input path points to the verified local copy. ROOT 6.40.04, one thread (reference default), batch mode
+- Cut flow: 61,540,413 events; 31,104,343 with exactly two muons (50.54 %); 24,067,843 with opposite charge (77.38 % of the previous step)
+- Histogram: 24,067,843 entries = 23,947,405 in range + 112,529 underflow (below 0.25 GeV) + 7,909 overflow (above 300 GeV)
+- Bin contents including underflow and overflow are stored in results/reference/reference_summary.json; reference script SHA-256 658aec81a691e86d3da1c5f2abe46071e680b3abe462875093f8ad1738e41263
+- Not yet checked: agreement with ROOT 6.28.00, the version specified by the reference repository
 
 ## Known limitations
 
