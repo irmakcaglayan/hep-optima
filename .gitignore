@@ -21,6 +21,9 @@ results/reference/*
 !results/uproot/
 results/uproot/*
 !results/uproot/comparison_*.json
+!results/rdf/
+results/rdf/*
+!results/rdf/rdf_threads*.json
 
 # ROOT and C++ build artefacts
 *.so
@@ -33,3 +36,4 @@ cpp/build/
 .idea/
 .DS_Store
 Thumbs.db
+build/

@@ -62,6 +62,7 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Invariant mass of a particle pair (`hepoptima.physics.kinematics.invariant_mass`): converts (pt, eta, phi, mass) to Cartesian four-momenta in float64 and returns sqrt(max(0, (E1 + E2)^2 - |p1 + p2|^2)). Unit tests: back-to-back massless pair gives 90 GeV; identical momenta give twice the muon mass; agreement with the vector library on 10,000 random pairs within rtol 1e-9
 - ROOT-compatible fixed-width histogram (`hepoptima.histogram.fill_uniform`): bin 1 + int(nbins * (x - low) / (up - low)), bin 0 for x below low, bin nbins + 1 for x not below up (including NaN). Tests cover edges, underflow, overflow, NaN and agreement with NumPy inside the range
 - uproot backend (`hepoptima.backends.uproot_backend.dimuon_spectrum`): chunked reading with uproot.iterate, selection with awkward arrays. Tested on a synthetic three-event file in the NanoAOD layout
+- Compiled RDataFrame backend (`cpp/rdf_dimuon.cxx`): command line `rdf_dimuon <input.root> <threads> <output.json>`; writes the cut flow and bin contents in the same JSON layout as the reference summary. Any two result files are compared with scripts/compare_histograms.py
 
 ## Results
 
@@ -80,6 +81,13 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - float32 mode (mass rounded to 32 bits as in the reference): identical in all 30,002 bins including underflow and overflow
 - float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is 1,682 entries (about 0.007 %) moved to a neighbouring bin, maximum difference 9 entries in one bin
 - Conclusion: the reference result is reproduced exactly by an independent implementation without ROOT, and the only differences observed come from rounding the mass to 32 bits before binning
+
+### Compiled C++ RDataFrame backend against the reference, 2026-12-15
+
+- cpp/rdf_dimuon.cxx, built with CMake and conda-forge gcc 15.3.0 against ROOT 6.40.04 (Release build). Filters and the mass calculation are compiled C++ functions rather than just-in-time strings; the mass is returned as float as in the reference
+- Cut flow identical to the reference with 1 thread (sequential, implicit multi-threading off) and with 8 threads
+- Histogram identical to the reference in all 30,002 bins in both runs, so multi-threaded execution does not change the result
+- Three independent implementations (reference PyROOT with just-in-time code, HEP.Optima uproot in float32 mode, HEP.Optima compiled RDataFrame) agree exactly
 
 ## Known limitations
 
