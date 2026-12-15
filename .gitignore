@@ -13,7 +13,11 @@ data/
 *.root
 
 # Generated results (curated examples are committed explicitly elsewhere)
-results/
+results/*
+!results/reference/
+results/reference/*
+!results/reference/reference_summary.json
+!results/reference/run.log
 
 # ROOT and C++ build artefacts
 *.so
