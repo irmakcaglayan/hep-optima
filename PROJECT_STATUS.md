@@ -22,6 +22,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 | 2026-12-15 | Dataset file verified against the official source | 2,244,449,133 bytes and adler32 `1fa61aca`, both matching the `Content-Length` and `Digest` headers returned by opendata.cern.ch; 61,540,413 entries in `Events` (uproot) |
 | 2026-12-15 | Official reference analysis run as ground truth | scripts/run_reference.py; 24,067,843 selected events, all accounted for in range, underflow and overflow; results/reference/reference_summary.json |
 | 2026-12-15 | Python (uproot) backend reproduces the reference bin by bin | scripts/compare_reference.py; float32 mode identical in all 30,002 bins including underflow and overflow; results/uproot/comparison_float32.json |
+| 2026-12-15 | Compiled C++ RDataFrame backend reproduces the reference bin by bin | cpp/rdf_dimuon.cxx; identical in all 30,002 bins with 1 and 8 threads; results/rdf/rdf_threads1.json and rdf_threads8.json |
 
 ## In progress
 
@@ -29,7 +30,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 
 ## Next
 
-1. Cross-check with a ROOT RDataFrame backend (C++ or PyROOT, decision pending)
+1. Chunk size and thread benchmarks with repeated runs (median and spread)
 
 ## Milestones
 
