@@ -79,7 +79,7 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Same selection and binning; invariant mass computed in float64 with hepoptima.physics.kinematics and filled with hepoptima.histogram.fill_uniform, which reproduces ROOT's TAxis::FindBin arithmetic
 - Cut flow identical to the reference: 61,540,413; 31,104,343; 24,067,843
 - float32 mode (mass rounded to 32 bits as in the reference): identical in all 30,002 bins including underflow and overflow
-- float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is 1,682 entries (about 0.007 %) moved to a neighbouring bin, maximum difference 9 entries in one bin
+- float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is at least 1,682 entries (about 0.007 %) moved to a neighbouring bin (net bin differences cannot show migrations that cancel within one bin), maximum difference 9 entries in one bin
 - Conclusion: the reference result is reproduced exactly by an independent implementation without ROOT, and the only differences observed come from rounding the mass to 32 bits before binning
 
 ### Compiled C++ RDataFrame backend against the reference, 2026-12-15
@@ -88,6 +88,15 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Cut flow identical to the reference with 1 thread (sequential, implicit multi-threading off) and with 8 threads
 - Histogram identical to the reference in all 30,002 bins in both runs, so multi-threaded execution does not change the result
 - Three independent implementations (reference PyROOT with just-in-time code, HEP.Optima uproot in float32 mode, HEP.Optima compiled RDataFrame) agree exactly
+
+### Benchmark matrix, 2026-12-15 (results/benchmarks/20261215T154759Z)
+
+- Method: scripts/benchmark.py; each configuration in a fresh process; one discarded warm-up round, then 5 rounds with the configuration order shuffled per round (seed 12341); wall time measured from process start to exit; peak resident memory from wait4; warm page cache; laptop on mains power in the best-performance power mode
+- Validation: all 84 runs (14 warm-up and 70 measured) produced a histogram identical to the reference in all 30,002 bins
+- uproot step size (median wall time, median peak memory): 10 MB 32.2 s, 460 MiB; 25 MB 30.8 s, 518 MiB; 50 MB 30.5 s, 704 MiB; 100 MB 30.7 s, 806 MiB; 200 MB 30.9 s, 1296 MiB; 500 MB 35.7 s, 2598 MiB. Time is flat within about 1 % from 25 to 200 MB while memory grows with step size; 500 MB is 17 % slower
+- Compiled RDataFrame threads (median wall time, speedup over 1 thread, peak memory): 1: 37.1 s, 1.00, 756 MiB; 2: 20.3 s, 1.83, 918 MiB; 4: 11.4 s, 3.26, 1285 MiB; 6: 8.9 s, 4.15, 1657 MiB; 8: 7.6 s, 4.87, 1961 MiB; 12: 6.9 s, 5.42, 2639 MiB; 16: 6.2 s, 5.94, 3294 MiB; 20: 6.8 s, 5.48, 4053 MiB
+- Observations: fastest at 16 threads; 20 threads is slower and more variable; memory grows by about 170 MiB per thread; 8 threads reach 82 % of the best throughput with 60 % of the memory used at 16 threads
+- Open points, not conclusions: whether the scaling limit comes from the hybrid core layout or from memory pressure near the 7.6 GiB WSL2 limit; total wall time includes start-up cost, so the single-thread comparison between uproot and RDataFrame needs the event-loop times before any claim
 
 ## Known limitations
 

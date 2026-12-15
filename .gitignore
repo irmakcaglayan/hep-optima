@@ -24,6 +24,12 @@ results/uproot/*
 !results/rdf/
 results/rdf/*
 !results/rdf/rdf_threads*.json
+!results/benchmarks/
+results/benchmarks/*
+!results/benchmarks/*/
+results/benchmarks/*/*
+!results/benchmarks/*/summary.json
+!results/benchmarks/*/runs.json
 
 # ROOT and C++ build artefacts
 *.so

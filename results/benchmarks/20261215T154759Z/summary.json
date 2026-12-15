@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "started_utc": "20261215T154759Z",
+  "git_commit": "57e6f4e1ed407a022bae4bdfc7683986820e2cbc",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "logical_cpus": 20,
+  "data": "/home/irmak/hep-optima/data/Run2012BC_DoubleMuParked_Muons.root",
+  "events": 61540413,
+  "repeats": 5,
+  "seed": 12341,
+  "cache_state": "warm (file fits in page cache; not dropped between runs)"
+ },
+ "summary": [
+  {
+   "backend": "uproot",
+   "parameter": "10 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 32.202,
+   "wall_s_q1": 31.806,
+   "wall_s_q3": 32.28,
+   "max_rss_mib_median": 460.2,
+   "throughput_events_per_s_median": 1911080
+  },
+  {
+   "backend": "uproot",
+   "parameter": "25 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 30.817,
+   "wall_s_q1": 30.579,
+   "wall_s_q3": 30.818,
+   "max_rss_mib_median": 518.4,
+   "throughput_events_per_s_median": 1996976
+  },
+  {
+   "backend": "uproot",
+   "parameter": "50 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 30.517,
+   "wall_s_q1": 30.239,
+   "wall_s_q3": 30.535,
+   "max_rss_mib_median": 703.5,
+   "throughput_events_per_s_median": 2016568
+  },
+  {
+   "backend": "uproot",
+   "parameter": "100 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 30.718,
+   "wall_s_q1": 30.303,
+   "wall_s_q3": 30.813,
+   "max_rss_mib_median": 805.9,
+   "throughput_events_per_s_median": 2003419
+  },
+  {
+   "backend": "uproot",
+   "parameter": "200 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 30.863,
+   "wall_s_q1": 30.629,
+   "wall_s_q3": 30.953,
+   "max_rss_mib_median": 1295.8,
+   "throughput_events_per_s_median": 1994019
+  },
+  {
+   "backend": "uproot",
+   "parameter": "500 MB",
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 35.743,
+   "wall_s_q1": 35.452,
+   "wall_s_q3": 36.197,
+   "max_rss_mib_median": 2598.3,
+   "throughput_events_per_s_median": 1721738
+  },
+  {
+   "backend": "rdf",
+   "parameter": 1,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 37.115,
+   "wall_s_q1": 36.992,
+   "wall_s_q3": 37.363,
+   "max_rss_mib_median": 755.7,
+   "throughput_events_per_s_median": 1658083
+  },
+  {
+   "backend": "rdf",
+   "parameter": 2,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 20.325,
+   "wall_s_q1": 20.235,
+   "wall_s_q3": 20.474,
+   "max_rss_mib_median": 918.4,
+   "throughput_events_per_s_median": 3027833
+  },
+  {
+   "backend": "rdf",
+   "parameter": 4,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 11.392,
+   "wall_s_q1": 11.323,
+   "wall_s_q3": 11.645,
+   "max_rss_mib_median": 1285.4,
+   "throughput_events_per_s_median": 5401931
+  },
+  {
+   "backend": "rdf",
+   "parameter": 6,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 8.94,
+   "wall_s_q1": 8.815,
+   "wall_s_q3": 9.188,
+   "max_rss_mib_median": 1656.9,
+   "throughput_events_per_s_median": 6883638
+  },
+  {
+   "backend": "rdf",
+   "parameter": 8,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 7.618,
+   "wall_s_q1": 7.554,
+   "wall_s_q3": 7.863,
+   "max_rss_mib_median": 1960.9,
+   "throughput_events_per_s_median": 8078502
+  },
+  {
+   "backend": "rdf",
+   "parameter": 12,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 6.851,
+   "wall_s_q1": 6.731,
+   "wall_s_q3": 6.88,
+   "max_rss_mib_median": 2639.2,
+   "throughput_events_per_s_median": 8982559
+  },
+  {
+   "backend": "rdf",
+   "parameter": 16,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 6.246,
+   "wall_s_q1": 6.146,
+   "wall_s_q3": 6.496,
+   "max_rss_mib_median": 3294.1,
+   "throughput_events_per_s_median": 9853403
+  },
+  {
+   "backend": "rdf",
+   "parameter": 20,
+   "runs": 5,
+   "all_valid": true,
+   "wall_s_median": 6.777,
+   "wall_s_q1": 6.095,
+   "wall_s_q3": 6.918,
+   "max_rss_mib_median": 4052.7,
+   "throughput_events_per_s_median": 9080909
+  }
+ ]
+}

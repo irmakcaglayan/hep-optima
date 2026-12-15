@@ -71,3 +71,37 @@ def dimuon_spectrum(
         "mass_dtype": mass_dtype,
         "counts": counts,
     }
+
+
+def _main() -> None:
+    """Command line entry: python -m hepoptima.backends.uproot_backend <input> <step_size> <output.json>"""
+    import argparse
+    import json
+    import time
+
+    parser = argparse.ArgumentParser(description=_main.__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("step_size")
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+
+    start = time.perf_counter()
+    result = dimuon_spectrum(args.input, step_size=args.step_size)
+    elapsed = time.perf_counter() - start
+
+    counts = result["counts"]
+    args.output.write_text(json.dumps({
+        "backend": "uproot",
+        "step_size": args.step_size,
+        "cutflow": result["cutflow"],
+        "nbins": result["nbins"],
+        "low": result["low"],
+        "up": result["up"],
+        "entries": int(counts.sum()),
+        "wall_time_s_not_a_benchmark": elapsed,
+        "bin_contents_including_under_overflow": counts.tolist(),
+    }))
+
+
+if __name__ == "__main__":
+    _main()
