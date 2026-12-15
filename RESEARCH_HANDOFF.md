@@ -40,7 +40,9 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - The reference repository specifies ROOT 6.28.00; our environment uses ROOT 6.40.04. Whether results agree across versions is an open check.
 - Selection in the reference code (dimuonSpectrum.py): events with exactly two muons (`nMuon == 2`) and opposite charge (`Muon_charge[0] != Muon_charge[1]`)
 - Invariant mass in the reference code: mass of the sum of two `ROOT::Math::PtEtaPhiMVector` four-vectors built from pt, eta, phi and mass of each muon
-- Histogram binning: not yet read from the code; to be confirmed before the comparison
+- Reference code version: tag v1.4, commit bfb06d6e1b391288445b74f4be9376a40fa642a8 of github.com/cms-opendata-analyses/DimuonSpectrumNanoAODOutreachAnalysis
+- Histogram binning (identical in dimuonSpectrum.py and dimuonSpectrum.C): 30000 equal-width bins from 0.25 to 300.0 GeV, bin width about 0.00999 GeV; logarithmic axes are used for display only
+- Both reference versions (Python and C++) return the dimuon mass as float (32-bit); HEP.Optima computes it in float64. Entries close to a bin edge may fall in a neighbouring bin, so the comparison needs a defined tolerance
 
 ## Data access
 
