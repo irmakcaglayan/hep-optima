@@ -79,7 +79,7 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Same selection and binning; invariant mass computed in float64 with hepoptima.physics.kinematics and filled with hepoptima.histogram.fill_uniform, which reproduces ROOT's TAxis::FindBin arithmetic
 - Cut flow identical to the reference: 61,540,413; 31,104,343; 24,067,843
 - float32 mode (mass rounded to 32 bits as in the reference): identical in all 30,002 bins including underflow and overflow
-- float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is 1,682 entries (about 0.007 %) moved to a neighbouring bin, maximum difference 9 entries in one bin
+- float64 mode: identical cut flow, entry count, underflow and overflow; 2,380 bins differ with a summed absolute difference of 3,364, that is at least 1,682 entries (about 0.007 %) moved to a neighbouring bin (net bin differences cannot show migrations that cancel within one bin), maximum difference 9 entries in one bin
 - Conclusion: the reference result is reproduced exactly by an independent implementation without ROOT, and the only differences observed come from rounding the mass to 32 bits before binning
 
 ### Compiled C++ RDataFrame backend against the reference, 2026-12-15
