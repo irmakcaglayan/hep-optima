@@ -32,7 +32,7 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 
 - CMS DoubleMuParked 2012 NanoAOD reduced to muons, record 12341, DOI 10.7483/OPENDATA.CMS.LVG5.QT81, CC0 1.0
 - Stated on the record page: 61,540,413 events, 1 file, 2.1 GiB, tree `Events`, branches nMuon, Muon_pt, Muon_eta, Muon_phi, Muon_mass and Muon_charge
-- Local size and checksum: not yet measured
+- Local copy verified on 2026-12-15: 2,244,449,133 bytes, adler32 `1fa61aca` (matches the `Digest: adler32` header from opendata.cern.ch, requested with `Want-Digest: adler32`), 61,540,413 entries in `Events`
 
 ## Reference analysis
 
