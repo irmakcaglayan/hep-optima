@@ -30,8 +30,21 @@ def speedup_and_efficiency(
     Raises:
         ValueError: If the lists differ in length or no single-thread run exists.
     """
-    # TODO(Irmak): implement.
-    # 1. Raise ValueError if len(threads) != len(wall_s).
-    # 2. Find the wall time of the run with threads == 1 (raise ValueError if missing).
-    # 3. For each (n, t): speedup = t1 / t, efficiency = speedup / n.
-    raise NotImplementedError
+    if len(threads) != len(wall_s):
+        raise ValueError("threads and wall_s must have the same length")
+
+    # 1 thread'li ölçümün süresini bul
+    t1 = None
+    for n, t in zip(threads, wall_s):
+        if n == 1:
+            t1 = t
+    if t1 is None:
+        raise ValueError("a single-thread measurement is required")
+
+    speedups = []
+    efficiencies = []
+    for n, t in zip(threads, wall_s):
+        s = t1/t        # speedup formülü
+        speedups.append(s)
+        efficiencies.append(s/n)   # verim formülü
+    return speedups, efficiencies
