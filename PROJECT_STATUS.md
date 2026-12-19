@@ -1,12 +1,12 @@
 # Project Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 This file records only work that has actually been completed and verified. Planned work is listed separately and must not be read as done.
 
 ## Current phase
 
-Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
+Phase 4: Research and optimization (ahead of the 25 Dec checkpoint)
 
 ## Completed
 
@@ -24,6 +24,7 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 | 2026-12-15 | Python (uproot) backend reproduces the reference bin by bin | scripts/compare_reference.py; float32 mode identical in all 30,002 bins including underflow and overflow; results/uproot/comparison_float32.json |
 | 2026-12-15 | Compiled C++ RDataFrame backend reproduces the reference bin by bin | cpp/rdf_dimuon.cxx; identical in all 30,002 bins with 1 and 8 threads; results/rdf/rdf_threads1.json and rdf_threads8.json |
 | 2026-12-15 | Benchmark matrix measured | scripts/benchmark.py; 14 configurations, warm-up plus 5 shuffled rounds, 84 of 84 runs validated against the reference; results/benchmarks/20261215T154759Z |
+| 2026-12-19 | Measurement-based recommendations (`hepoptima optimize`), core logic by the author | 11 tests passed on the reference machine; outputs for 2 GB, 8 GB and 8 GB with at most 8 threads recorded in RESEARCH_HANDOFF.md |
 
 ## In progress
 
@@ -31,7 +32,8 @@ Phase 1: Foundation (planned 10–12 Dec 2026, **behind schedule**)
 
 ## Next
 
-1. Measurement-based recommendations and plots; separate start-up time from event-loop time
+1. Figures from the measured results (spectrum, scaling, memory)
+2. Interactive website on GitHub Pages driven by the result JSON files
 
 ## Milestones
 

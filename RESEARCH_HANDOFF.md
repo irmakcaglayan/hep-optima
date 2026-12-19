@@ -63,6 +63,7 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - ROOT-compatible fixed-width histogram (`hepoptima.histogram.fill_uniform`): bin 1 + int(nbins * (x - low) / (up - low)), bin 0 for x below low, bin nbins + 1 for x not below up (including NaN). Tests cover edges, underflow, overflow, NaN and agreement with NumPy inside the range
 - uproot backend (`hepoptima.backends.uproot_backend.dimuon_spectrum`): chunked reading with uproot.iterate, selection with awkward arrays. Tested on a synthetic three-event file in the NanoAOD layout
 - Compiled RDataFrame backend (`cpp/rdf_dimuon.cxx`): command line `rdf_dimuon <input.root> <threads> <output.json>`; writes the cut flow and bin contents in the same JSON layout as the reference summary. Any two result files are compared with scripts/compare_histograms.py
+- Configuration recommendation (`hepoptima.recommend.recommend`, CLI `hepoptima optimize`): from a benchmark summary keep only fully validated configurations whose median peak RSS is at most safety_factor (default 0.8) times the memory budget, optionally drop RDataFrame configurations above a thread limit, then choose the highest median throughput, breaking ties by lower memory. It never extrapolates: recommendations exist only for measured configurations on the measured machine. 11 unit tests
 
 ## Results
 
@@ -97,6 +98,18 @@ Phase 1 (Foundation). Environment and repository set up; no physics analysis run
 - Compiled RDataFrame threads (median wall time, speedup over 1 thread, peak memory): 1: 37.1 s, 1.00, 756 MiB; 2: 20.3 s, 1.83, 918 MiB; 4: 11.4 s, 3.26, 1285 MiB; 6: 8.9 s, 4.15, 1657 MiB; 8: 7.6 s, 4.87, 1961 MiB; 12: 6.9 s, 5.42, 2639 MiB; 16: 6.2 s, 5.94, 3294 MiB; 20: 6.8 s, 5.48, 4053 MiB
 - Observations: fastest at 16 threads; 20 threads is slower and more variable; memory grows by about 170 MiB per thread; 8 threads reach 82 % of the best throughput with 60 % of the memory used at 16 threads
 - Open points, not conclusions: whether the scaling limit comes from the hybrid core layout or from memory pressure near the 7.6 GiB WSL2 limit; total wall time includes start-up cost, so the single-thread comparison between uproot and RDataFrame needs the event-loop times before any claim
+
+### Recommendations from the 2026-12-15 benchmark matrix, 2026-12-19
+
+Output of `hepoptima optimize` on the reference machine (safety factor 0.8):
+
+| Budget | Usable | Recommended | Median wall time | Median peak RSS | Median throughput |
+|---|---|---|---|---|---|
+| 2 GB | 1638 MiB | RDataFrame, 4 threads | 11.4 s | 1285 MiB | 5.40 M events/s |
+| 8 GB | 6554 MiB | RDataFrame, 16 threads | 6.2 s | 3294 MiB | 9.85 M events/s |
+| 8 GB, at most 8 threads | 6554 MiB | RDataFrame, 8 threads | 7.6 s | 1961 MiB | 8.08 M events/s |
+
+Observations for academic review: with a 2 GB budget the 6-thread configuration (1657 MiB) misses the usable budget by 19 MiB, so the safety factor decides the outcome; capping at 8 threads costs about 23% in wall time and saves about 40% in peak memory compared with 16 threads; 20 threads were slower than 16 in this matrix.
 
 ## Known limitations
 
