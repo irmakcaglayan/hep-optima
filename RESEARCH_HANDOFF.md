@@ -109,6 +109,18 @@ Output of `hepoptima optimize` on the reference machine (safety factor 0.8):
 | 8 GB | 6554 MiB | RDataFrame, 16 threads | 6.2 s | 3294 MiB | 9.85 M events/s |
 | 8 GB, at most 8 threads | 6554 MiB | RDataFrame, 8 threads | 7.6 s | 1961 MiB | 8.08 M events/s |
 
+### RDataFrame parallel scaling (same benchmark matrix), 2026-12-19
+
+Speedup T(1)/T(N) and parallel efficiency speedup/N from median wall times:
+
+| Threads | 1 | 2 | 4 | 6 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|
+| Median wall time [s] | 37.1 | 20.3 | 11.4 | 8.9 | 7.6 | 6.9 | 6.2 | 6.8 |
+| Speedup | 1.00 | 1.83 | 3.26 | 4.15 | 4.87 | 5.42 | 5.94 | 5.48 |
+| Efficiency | 1.00 | 0.91 | 0.81 | 0.69 | 0.61 | 0.45 | 0.37 | 0.27 |
+
+Open questions: how much of the loss comes from serial work (start-up, JIT, file open), memory bandwidth, the hybrid core layout or WSL2 scheduling. Separating start-up time from event-loop time is needed before any of these is claimed.
+
 Observations for academic review: with a 2 GB budget the 6-thread configuration (1657 MiB) misses the usable budget by 19 MiB, so the safety factor decides the outcome; capping at 8 threads costs about 23% in wall time and saves about 40% in peak memory compared with 16 threads; 20 threads were slower than 16 in this matrix.
 
 ## Known limitations

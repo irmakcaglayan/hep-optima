@@ -11,4 +11,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Unit tests for environment capture and the CLI
 - `hepoptima.physics.kinematics.invariant_mass` for particle pairs, validated against the Scikit-HEP vector library
 - `hepoptima optimize`: measurement-based configuration recommendation for a memory budget and an optional thread limit
+- `hepoptima.scaling.speedup_and_efficiency` and scripts/make_figures.py (spectrum, scaling, time against memory)
 - Pinned conda environment, Apache 2.0 license and project documentation

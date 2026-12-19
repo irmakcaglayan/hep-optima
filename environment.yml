@@ -15,6 +15,7 @@ dependencies:
   - matplotlib
   - pytest
   - cmake=4.5.1
+  - xrootd  # provides xrdcp for the official download; version to be pinned
   - compilers
   - pip
   - setuptools

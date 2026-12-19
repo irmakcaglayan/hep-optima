@@ -33,7 +33,7 @@ def speedup_and_efficiency(
     if len(threads) != len(wall_s):
         raise ValueError("threads and wall_s must have the same length")
 
-    # 1 thread'li ölçümün süresini bul
+    # Find the wall time of the single-thread run
     t1 = None
     for n, t in zip(threads, wall_s):
         if n == 1:
@@ -44,7 +44,7 @@ def speedup_and_efficiency(
     speedups = []
     efficiencies = []
     for n, t in zip(threads, wall_s):
-        s = t1/t        # speedup formülü
+        s = t1 / t
         speedups.append(s)
-        efficiencies.append(s/n)   # verim formülü
+        efficiencies.append(s / n)
     return speedups, efficiencies

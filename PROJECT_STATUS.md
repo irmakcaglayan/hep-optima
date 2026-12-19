@@ -25,6 +25,8 @@ Phase 4: Research and optimization (ahead of the 25 Dec checkpoint)
 | 2026-12-15 | Compiled C++ RDataFrame backend reproduces the reference bin by bin | cpp/rdf_dimuon.cxx; identical in all 30,002 bins with 1 and 8 threads; results/rdf/rdf_threads1.json and rdf_threads8.json |
 | 2026-12-15 | Benchmark matrix measured | scripts/benchmark.py; 14 configurations, warm-up plus 5 shuffled rounds, 84 of 84 runs validated against the reference; results/benchmarks/20261215T154759Z |
 | 2026-12-19 | Measurement-based recommendations (`hepoptima optimize`), core logic by the author | 11 tests passed on the reference machine; outputs for 2 GB, 8 GB and 8 GB with at most 8 threads recorded in RESEARCH_HANDOFF.md |
+| 2026-12-19 | Scaling metrics (`speedup_and_efficiency`, author) and figures | 4 tests passed on the reference machine; scripts/make_figures.py regenerates figures/*.png from committed results only |
+| 2026-12-19 | README rewritten around measured results | Every number links to a committed result file |
 
 ## In progress
 
@@ -32,8 +34,7 @@ Phase 4: Research and optimization (ahead of the 25 Dec checkpoint)
 
 ## Next
 
-1. Figures from the measured results (spectrum, scaling, memory)
-2. Interactive website on GitHub Pages driven by the result JSON files
+1. Interactive website on GitHub Pages driven by the result JSON files
 
 ## Milestones
 
