@@ -68,7 +68,30 @@ def recommend(
     Returns:
         A Recommendation, or None when no measured configuration fits.
     """
-    # TODO(Irmak): implement rules 1–4 and return a Recommendation.
-    # Hint: build a list of candidates with a list comprehension, then use
-    # max(candidates, key=...) with a tuple key for the tie-break.
-    raise NotImplementedError
+    candidates = []
+    for e in entries:
+        # Kural 1: doğrulanmamış ölçümleri at
+        if not e["all_valid"]:
+            continue
+        # Kural 2: bütçenin güvenli kısmına sığmayanları at
+        if e["max_rss_mib_median"] > safety_factor * memory_limit_mib:
+            continue
+        # Kural 3: thread sınırını aşan C++ ayarlarını at
+        if max_threads is not None and e["backend"] == "rdf" and int(e["parameter"]) > max_threads:
+            continue
+        candidates.append(e)
+
+    # Hiçbir ayar sığmadıysa
+    if not candidates:
+        return None
+
+    # Kural 4: en hızlıyı seç, eşitlikte daha az bellek kullananı
+    best = max(candidates, key=lambda e: (e["throughput_events_per_s_median"], -e["max_rss_mib_median"]))
+
+    return Recommendation(
+        backend=best["backend"],
+        parameter=best["parameter"],
+        wall_s_median=best["wall_s_median"],
+        max_rss_mib_median=best["max_rss_mib_median"],
+        throughput_events_per_s_median=best["throughput_events_per_s_median"],
+    )
